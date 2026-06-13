@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\TelegramWebhookController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -32,3 +33,18 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+Route::post('/telegram/webhook', [TelegramWebhookController::class, 'handle']);
+
+Route::get('/telegram-test', function () {
+
+    $token = env('TELEGRAM_BOT_TOKEN');
+
+    return Http::post(
+        "https://api.telegram.org/bot{$token}/sendMessage",
+        [
+            'chat_id' => 110032134,
+            'text' => 'Laravel test'
+        ]
+    )->json();
+});

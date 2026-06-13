@@ -54,7 +54,7 @@ class GameSeeder extends Seeder
         $czech_id = Team::where('en_name', 'Czech Republic')->first()->id;
         $uzbekistan_id = Team::where('en_name', 'Uzbekistan')->first()->id;
         $qatar_id = Team::where('en_name', 'Qatar')->first()->id;
-        $congo_id = Team::where('en_name', 'Democratic Republic of the Congo')->first()->id;
+        $congo_id = Team::where('en_name', 'Congo DR')->first()->id;
         $iraq_id = Team::where('en_name', 'Iraq')->first()->id;
         $saudi_arabia_id = Team::where('en_name', 'Saudi Arabia')->first()->id;
         $south_africa_id = Team::where('en_name', 'South Africa')->first()->id;
